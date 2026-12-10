@@ -1,0 +1,651 @@
+.page {
+  min-height: calc(100vh - 120px);
+  background-color: #0b1914;
+  color: #eef5f1;
+  padding: 28px 16px 52px;
+}
+
+.container {
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+.pageHeader {
+  text-align: center;
+  margin-bottom: 28px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(242, 183, 40, 0.35);
+}
+
+.pageHeader h1 {
+  margin: 0 0 6px;
+  font-size: 1.55rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+}
+
+.pageHeader p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #9eb8ad;
+}
+
+/* Сітка: плеєр + коментарі зліва, плейлист справа */
+.videoLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 36px;
+}
+
+.mainCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.playerCard,
+.commentsCard,
+.playlistCard {
+  background-color: #142921;
+  border: 1px solid #223f34;
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Адаптивний 16:9 контейнер для YouTube */
+.videoWrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #07110d;
+  border: 1px solid #26483b;
+  margin-bottom: 16px;
+}
+
+.videoWrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.videoMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: #9eb8ad;
+  margin-bottom: 10px;
+}
+
+.badge {
+  background-color: #f2b728;
+  color: #10241c;
+  font-weight: 800;
+  font-size: 0.72rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.videoTitle {
+  margin: 0 0 10px;
+  font-size: 1.32rem;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.videoDesc {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #cfe0d8;
+}
+
+/* Блок коментарів під відео */
+.commentsTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #223f34;
+}
+
+.commentsTop h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: #ffffff;
+}
+
+.userBadge {
+  font-size: 0.84rem;
+  color: #a9c7ba;
+}
+
+.userBadge b {
+  color: #f2b728;
+}
+
+.commentForm {
+  margin-bottom: 20px;
+}
+
+.textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #233836;
+  border: 1px solid #314f4b;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.94rem;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.textarea::placeholder {
+  color: #8fa8a4;
+}
+
+.textarea:focus {
+  border-color: #f2b728;
+}
+
+.errorMsg {
+  margin-top: 8px;
+  color: #ff7675;
+  font-size: 0.84rem;
+}
+
+.formActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.charCount {
+  font-size: 0.8rem;
+  color: #8ea99e;
+}
+
+.submitBtn {
+  background-color: #249e6b;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background-color: #2cb87d;
+  transform: translateY(-1px);
+}
+
+.submitBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Блок для незареєстрованих гостей */
+.authGate {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  background-color: #0f211a;
+  border: 1px solid #223f34;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.authGate h4 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.authGate p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #a9c7ba;
+}
+
+.authGateBtns {
+  display: flex;
+  gap: 10px;
+}
+
+.loginBtn,
+.regBtn {
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.loginBtn {
+  background-color: #249e6b;
+  color: #ffffff;
+}
+
+.regBtn {
+  background-color: #f2b728;
+  color: #10241c;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 20px 12px;
+  color: #9eb8ad;
+  font-size: 0.92rem;
+}
+
+.commentList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.commentItem {
+  display: flex;
+  gap: 12px;
+  background-color: #0f211a;
+  border: 1px solid #203d32;
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #249e6b, #166544);
+  border: 2px solid #f2b728;
+  color: #ffffff;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.commentBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.commentHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.commentAuthor {
+  color: #ffffff;
+  font-size: 0.92rem;
+}
+
+.commentTime {
+  font-size: 0.78rem;
+  color: #8ea99e;
+}
+
+.commentText {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #dcebe4;
+  word-wrap: break-word;
+}
+
+.commentFooter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.likeBtn {
+  background-color: #183228;
+  border: 1px solid #284c3e;
+  color: #b7d1c6;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.likeBtn.liked {
+  background-color: rgba(242, 183, 40, 0.2);
+  border-color: #f2b728;
+  color: #f2b728;
+  font-weight: 700;
+}
+
+.deleteBtn {
+  background: transparent;
+  border: none;
+  color: #e57373;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.deleteBtn:hover {
+  text-decoration: underline;
+}
+
+/* Плейлист справа */
+.playlistCard h3 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: #ffffff;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #223f34;
+}
+
+.playlist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.playlistItem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background-color: #0f211a;
+  border: 1px solid #223f34;
+  border-radius: 12px;
+  padding: 10px;
+  color: #eef5f1;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.playlistItem:hover {
+  border-color: #249e6b;
+  transform: translateY(-1px);
+}
+
+.playlistItem.activeVideo {
+  border-color: #f2b728;
+  background-color: #19352a;
+}
+
+.thumbBox {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #07110d;
+}
+
+.thumbBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.durationTag {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background-color: rgba(11, 25, 20, 0.88);
+  color: #f2b728;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.playlistMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.playlistCat {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #f2b728;
+}
+
+.playlistTitle {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.playlistComments {
+  font-size: 0.76rem;
+  color: #8ea99e;
+}
+
+/* Фотогалерея */
+.gallerySection {
+  background-color: #142921;
+  border: 1px solid #223f34;
+  border-radius: 16px;
+  padding: 22px 24px;
+}
+
+.galleryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #223f34;
+}
+
+.galleryHeader h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #ffffff;
+}
+
+.galleryHeader span {
+  font-size: 0.82rem;
+  color: #9eb8ad;
+}
+
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.photoCard {
+  background-color: #0f211a;
+  border: 1px solid #223f34;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.photoCard:hover {
+  border-color: #f2b728;
+  transform: translateY(-3px);
+}
+
+.photoImgWrap {
+  height: 180px;
+  overflow: hidden;
+}
+
+.photoImgWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.photoCard:hover .photoImgWrap img {
+  transform: scale(1.04);
+}
+
+.photoCaption {
+  padding: 12px 14px;
+}
+
+.photoCaption h4 {
+  margin: 0 0 4px;
+  font-size: 0.94rem;
+  color: #ffffff;
+}
+
+.photoCaption p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #9eb8ad;
+}
+
+/* Модальне вікно перегляду фото */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(5, 13, 10, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.lightboxContent {
+  position: relative;
+  max-width: 860px;
+  width: 100%;
+  background-color: #142921;
+  border: 1px solid #f2b728;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.lightboxContent img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  background-color: #07110d;
+  display: block;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background-color: #f2b728;
+  color: #10241c;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lightboxInfo {
+  padding: 14px 18px;
+}
+
+.lightboxInfo h3 {
+  margin: 0 0 4px;
+  color: #ffffff;
+  font-size: 1.05rem;
+}
+
+.lightboxInfo p {
+  margin: 0;
+  color: #a9c7ba;
+  font-size: 0.88rem;
+}
+
+/* Світла тема */
+:global([data-theme='light']) .page {
+  background-color: #f3f6f4;
+  color: #13261f;
+}
+
+:global([data-theme='light']) .pageHeader h1,
+:global([data-theme='light']) .videoTitle,
+:global([data-theme='light']) .commentsTop h3,
+:global([data-theme='light']) .authGate h4,
+:global([data-theme='light']) .commentAuthor,
+:global([data-theme='light']) .playlistCard h3,
+:global([data-theme='light']) .playlistTitle,
+:global([data-theme='light']) .galleryHeader h2,
+:global([data-theme='light']) .photoCaption h4 {
+  color: #10241c;
+}
+
+:global([data-theme='light']) .playerCard,
+:global([data-theme='light']) .commentsCard,
+:global([data-theme='light']) .playlistCard,
+:global([data-theme='light']) .gallerySection {
+  background-color: #ffffff;
+  border-color: #d6e2dc;
+  box-shadow: 0 4px 16px rgba(16, 36, 28, 0.06);
+}
+
+:global([data-theme='light']) .videoDesc,
+:global([data-theme='light']) .authGate p,
+:global([data-theme='light']) .commentText {
+  color: #2c473d;
+}
+
+:global([data-theme='light']) .authGate,
+:global([data-theme='light']) .commentItem,
+:global([data-theme='light']) .playlistItem,
+:global([data-theme='light']) .photoCard {
+  background-color: #f7faf8;
+  border-color: #dce7e1;
+}
+
+:global([data-theme='light']) .textarea {
+  background-color: #f7faf8;
+  border-color: #c5d6ce;
+  color: #10241c;
+}
+
+@media (max-width: 960px) {
+  .videoLayout {
+    grid-template-columns: 1fr;
+  }
+}
