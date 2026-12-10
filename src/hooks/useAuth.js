@@ -56,7 +56,7 @@ export function useAuth(navigate) {
     try {
       await loginUser(email.trim(), password);
       setIsSuccess(true);
-    } catch (err) {
+    } catch {
       setErrorMsg('Невірний E-mail або пароль');
       setBadField('email');
       drawCaptcha();

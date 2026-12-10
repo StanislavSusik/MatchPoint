@@ -1,14 +1,19 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import styles from './Matches.module.css';
 import { useMatches } from '../../hooks/useMatches';
 import { useNewsFeed } from '../../hooks/useNewsFeed';
 
-const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
 function renderBadge(name) {
   let h = 0;
   for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 360;
-  const ini = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  const ini = name
+    .split(' ')
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
   return (
     <span className={styles.badge} style={{ background: `hsl(${h} 45% 34%)` }}>
       {ini}
@@ -17,32 +22,36 @@ function renderBadge(name) {
 }
 
 export function Matches() {
-  const [currentDate, setCurrentDate] = useState(() => new Date('2026-09-30T12:00:00'));
+  const [currentDate, setCurrentDate] = useState(() => new Date());
   const [selectedTournament, setSelectedTournament] = useState('');
   const [openMatches, setOpenMatches] = useState({});
 
   const dayStr = iso(currentDate);
 
-  // Виклики хуків
-  const { groups = {}, availableTournaments = [], loading: loadingMatches, error } = useMatches(dayStr, selectedTournament);
+  const {
+    groups = {},
+    availableTournaments = [],
+    loading: loadingMatches,
+    error,
+  } = useMatches(dayStr, selectedTournament);
   const { feed = [], loading: loadingFeed } = useNewsFeed();
 
-  const shiftDays = n => {
-    setCurrentDate(prev => {
+  const shiftDays = (n) => {
+    setCurrentDate((prev) => {
       const next = new Date(prev);
       next.setDate(next.getDate() + n);
       return next;
     });
   };
 
-  const handleDateChange = e => {
+  const handleDateChange = (e) => {
     if (e.target.value) {
       setCurrentDate(new Date(`${e.target.value}T12:00:00`));
     }
   };
 
-  const toggleMatchDetails = matchId => {
-    setOpenMatches(prev => ({ ...prev, [matchId]: !prev[matchId] }));
+  const toggleMatchDetails = (matchId) => {
+    setOpenMatches((prev) => ({ ...prev, [matchId]: !prev[matchId] }));
   };
 
   return (
@@ -56,7 +65,7 @@ export function Matches() {
                 weekday: 'long',
                 day: 'numeric',
                 month: 'long',
-                year: 'numeric'
+                year: 'numeric',
               })}
             </small>
           </h1>
@@ -67,17 +76,21 @@ export function Matches() {
               <select
                 className={styles.select}
                 value={selectedTournament}
-                onChange={e => setSelectedTournament(e.target.value)}
+                onChange={(e) => setSelectedTournament(e.target.value)}
               >
                 <option value="">Усі актуальні</option>
-                {availableTournaments.map(t => (
-                  <option key={t} value={t}>{t}</option>
+                {availableTournaments.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
                 ))}
               </select>
             </label>
 
             <div className={styles.datebar}>
-              <button type="button" onClick={() => shiftDays(-1)} aria-label="Попередній день">‹</button>
+              <button type="button" onClick={() => shiftDays(-1)} aria-label="Попередній день">
+                ‹
+              </button>
               <input
                 type="date"
                 className={styles.dateInput}
@@ -85,7 +98,9 @@ export function Matches() {
                 onChange={handleDateChange}
                 aria-label="Обрати дату"
               />
-              <button type="button" onClick={() => shiftDays(1)} aria-label="Наступний день">›</button>
+              <button type="button" onClick={() => shiftDays(1)} aria-label="Наступний день">
+                ›
+              </button>
               <button
                 type="button"
                 className={styles.todayBtn}
@@ -102,9 +117,7 @@ export function Matches() {
             ) : error ? (
               <div className={styles.empty}>{error}</div>
             ) : Object.keys(groups).length === 0 ? (
-              <div className={styles.empty}>
-                На цей день матчів немає. Оберіть іншу дату.
-              </div>
+              <div className={styles.empty}>На цей день матчів немає. Оберіть іншу дату.</div>
             ) : (
               Object.entries(groups).map(([key, ms]) => {
                 const [t, r] = key.split('|');
@@ -118,7 +131,8 @@ export function Matches() {
                       const matchId = `${m.d}-${m.h}-${m.a}-${idx}`;
                       const isOpen = !!openMatches[matchId];
                       const score = m.st === 'soon' ? '–:–' : `${m.hs}:${m.as}`;
-                      const scoreClass = m.st === 'soon' ? styles.soon : m.st === 'live' ? styles.live : '';
+                      const scoreClass =
+                        m.st === 'soon' ? styles.soon : m.st === 'live' ? styles.live : '';
 
                       return (
                         <div
@@ -138,9 +152,7 @@ export function Matches() {
                             </span>
                             <span className={`${styles.score} ${scoreClass}`}>
                               {score}
-                              {m.st === 'live' && (
-                                <span className={styles.liveTag}>{m.min}</span>
-                              )}
+                              {m.st === 'live' && <span className={styles.liveTag}>{m.min}</span>}
                             </span>
                             <span className={styles.team}>
                               {renderBadge(m.a)}
@@ -149,7 +161,9 @@ export function Matches() {
                             <span className={styles.arrow}>⌄</span>
                           </button>
                           <div className={styles.details}>
-                            <b>{m.h} — {m.a}</b>
+                            <b>
+                              {m.h} — {m.a}
+                            </b>
                             <br />
                             {m.info}
                           </div>
@@ -169,12 +183,22 @@ export function Matches() {
             <div>Завантаження новин...</div>
           ) : (
             <ul className={styles.feed}>
-              {feed.map((n) => (
-                <li key={n.id} className={n.hot ? styles.hot : ''}>
-                  <time>{n.time}</time>
-                  <a href="#news">{n.title}</a>
-                </li>
-              ))}
+              {feed.map((n) => {
+                const hasLink = n.url && n.url !== '#';
+                return (
+                  <li key={n.id} className={n.hot ? styles.hot : ''}>
+                    <time>{n.time}</time>
+                    <a
+                      href={hasLink ? n.url : '#news'}
+                      target={hasLink ? '_blank' : undefined}
+                      rel={hasLink ? 'noopener noreferrer' : undefined}
+                      title={n.summary || n.title}
+                    >
+                      {n.title}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </aside>

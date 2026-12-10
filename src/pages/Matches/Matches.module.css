@@ -1,7 +1,7 @@
 .matchesContainer {
   background: var(--bg);
   color: var(--text);
-  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
   min-height: 100vh;
   width: 100%;
 }
@@ -26,6 +26,7 @@
 .card h2 {
   margin: 0 0 12px;
   font-size: 17px;
+  color: var(--text) !important;
 }
 
 .title {
@@ -34,13 +35,15 @@
   border-bottom: 3px solid var(--green, #104c3c);
   font-size: 18px;
   text-transform: uppercase;
+  color: var(--text) !important;
 }
 
 .title small {
   display: block;
   margin-top: 4px;
   font-size: 13px;
-  color: var(--muted);
+  color: var(--text) !important;
+  opacity: 0.75;
   text-transform: none;
   font-weight: 500;
 }
@@ -124,6 +127,7 @@
   padding: 14px 18px;
   font-weight: 800;
   font-size: 15px;
+  color: var(--text);
   border-bottom: 1px solid var(--line);
   border-left: 5px solid var(--gold, #e8a317);
 }
@@ -297,6 +301,11 @@
 .hot time {
   color: var(--red, #c0392b);
   font-weight: 700;
+}
+
+.feed a {
+  color: var(--text);
+  text-decoration: none;
 }
 
 .feed a:hover {

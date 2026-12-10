@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../../firebase';
@@ -13,7 +13,9 @@ export function Header() {
     try {
       const saved = localStorage.getItem('mp-theme');
       if (saved) return saved === 'dark';
-    } catch (e) {}
+    } catch {
+      // бла бла бла
+    }
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
 
@@ -23,7 +25,9 @@ export function Header() {
     root.setAttribute('data-theme', themeName);
     try {
       localStorage.setItem('mp-theme', themeName);
-    } catch (e) {}
+    } catch {
+      // бла бла бла
+    }
   }, [isDark]);
 
   // Відстежуємо, чи користувач увійшов в акаунт
@@ -55,21 +59,28 @@ export function Header() {
         </Link>
 
         <nav aria-label="Основне меню" className={styles.nav}>
-          <NavLink to="/" className={({ isActive }) => (isActive ? styles.active : '')}>Головна</NavLink>
-          <NavLink to="/news" className={({ isActive }) => (isActive ? styles.active : '')}>Новини</NavLink>
-          <NavLink to="/matches" className={({ isActive }) => (isActive ? styles.active : '')}>Матчі та турніри</NavLink>
-          <NavLink to="/video-foto" className={({ isActive }) => (isActive ? styles.active : '')}>Відео та Фото</NavLink>
-          <NavLink to="/tv" className={({ isActive }) => (isActive ? styles.active : '')}>Футбол на ТБ</NavLink>
-          <NavLink to="/forum" className={({ isActive }) => (isActive ? styles.active : '')}>Обговорення</NavLink>
+          <NavLink to="/" className={({ isActive }) => (isActive ? styles.active : '')}>
+            Головна
+          </NavLink>
+          <NavLink to="/news" className={({ isActive }) => (isActive ? styles.active : '')}>
+            Новини
+          </NavLink>
+          <NavLink to="/matches" className={({ isActive }) => (isActive ? styles.active : '')}>
+            Матчі та турніри
+          </NavLink>
+          <NavLink to="/video-foto" className={({ isActive }) => (isActive ? styles.active : '')}>
+            Відео та Фото
+          </NavLink>
+          <NavLink to="/tv" className={({ isActive }) => (isActive ? styles.active : '')}>
+            Футбол на ТБ
+          </NavLink>
+          <NavLink to="/forum" className={({ isActive }) => (isActive ? styles.active : '')}>
+            Обговорення
+          </NavLink>
         </nav>
 
         <div className={styles.tools}>
-          <button
-            id="theme"
-            type="button"
-            aria-label="Змінити тему"
-            onClick={toggleTheme}
-          >
+          <button id="theme" type="button" aria-label="Змінити тему" onClick={toggleTheme}>
             {isDark ? 'Світла тема' : 'Темна тема'}
           </button>
 

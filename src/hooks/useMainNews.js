@@ -8,7 +8,7 @@ const MOCK_NEWS_BY_DATE = {
       date: '11 листопада 2026, 18:59',
       title: 'Збірна України проведе вирішальне тренування перед матчем Ліги націй',
       summary: 'Тренерський штаб визначився зі стартовим складом на завтрашній поєдинок.',
-      image: '/foto/589228.jpg'
+      image: '/foto/589228.jpg',
     },
     items: [
       {
@@ -17,7 +17,7 @@ const MOCK_NEWS_BY_DATE = {
         category: 'Україна',
         title: 'УЄФА оголосив арбітрів на центральний матч туру Ліги націй',
         summary: 'Судівську бригаду очолить арбітр із Франції.',
-        image: '/foto/novina 1.jpg'
+        image: '/foto/novina 1.jpg',
       },
       {
         id: 1102,
@@ -25,9 +25,9 @@ const MOCK_NEWS_BY_DATE = {
         category: 'Інше',
         title: 'Травма лідера: гравець Динамо пропустить близько двох тижнів',
         summary: 'Медичний штаб підтвердив пошкодження м’яза стегна.',
-        image: '/foto/novina 2.jpg'
-      }
-    ]
+        image: '/foto/novina 2.jpg',
+      },
+    ],
   },
 
   // 10 Листопада 2026
@@ -36,7 +36,7 @@ const MOCK_NEWS_BY_DATE = {
       date: '10 листопада 2026, 21:45',
       title: 'Шахтар здобуває важку перемогу у перенесеному матчі УПЛ',
       summary: 'Єдиний гол наприкінці другого тайму приніс донеччанам три важливі очки.',
-      image: '/foto/novina 3.jpg'
+      image: '/foto/novina 3.jpg',
     },
     items: [
       {
@@ -45,7 +45,7 @@ const MOCK_NEWS_BY_DATE = {
         category: 'Іспанія',
         title: 'Офіційно: Реал Мадрид продовжує контракт із ключовим півзахисником',
         summary: 'Нова угода розрахована до літа 2029 року.',
-        image: '/foto/novina 4.png'
+        image: '/foto/novina 4.png',
       },
       {
         id: 1002,
@@ -53,9 +53,9 @@ const MOCK_NEWS_BY_DATE = {
         category: 'Англія',
         title: 'Турнірна таблиця АПЛ за підсумками минулих вихідних',
         summary: 'Лідер зміцнив свої позиції після чергової перемоги.',
-        image: '/foto/novina 6.jpg'
-      }
-    ]
+        image: '/foto/novina 6.jpg',
+      },
+    ],
   },
 
   // 9 Листопада 2026
@@ -64,7 +64,7 @@ const MOCK_NEWS_BY_DATE = {
       date: '9 листопада 2026, 22:10',
       title: 'Барселона розгромила суперника у гостьовому матчі',
       summary: 'Хет-трик нападника забезпечив впевнену перевагу ще до перерви.',
-      image: '/foto/589228.jpg'
+      image: '/foto/589228.jpg',
     },
     items: [
       {
@@ -73,9 +73,9 @@ const MOCK_NEWS_BY_DATE = {
         category: 'Італія',
         title: 'Довбик відзначився результативною передачею в Серії А',
         summary: 'Український форвард допоміг своїй команді уникнути поразки.',
-        image: '/foto/novina 8.jpg'
-      }
-    ]
+        image: '/foto/novina 8.jpg',
+      },
+    ],
   },
 
   // 8 Листопада 2026
@@ -84,7 +84,7 @@ const MOCK_NEWS_BY_DATE = {
       date: '8 листопада 2026, 20:00',
       title: 'Міланське дербі завершилося бойовою нічиєю 2:2',
       summary: 'Захоплюючий матч із двома пенальті та вилученням на останніх хвилинах.',
-      image: '/foto/novina 7.jpg'
+      image: '/foto/novina 7.jpg',
     },
     items: [
       {
@@ -93,9 +93,9 @@ const MOCK_NEWS_BY_DATE = {
         category: 'Німеччина',
         title: 'Баварія впевнено лідирує в Бундеслізі після 10 турів',
         summary: 'Мюнхенці демонструють найкращий старт сезону за останні 5 років.',
-        image: '/foto/novina 9.jpg'
-      }
-    ]
+        image: '/foto/novina 9.jpg',
+      },
+    ],
   },
 
   // 7 Листопада 2026
@@ -104,7 +104,7 @@ const MOCK_NEWS_BY_DATE = {
       date: '7 листопада 2026, 18:40',
       title: 'Арсенал перемагає Челсі в лондонському дербі',
       summary: 'Переможний гол було забито після розіграшу кутового на 85-й хвилині.',
-      image: '/foto/novina 10.jpg'
+      image: '/foto/novina 10.jpg',
     },
     items: [
       {
@@ -113,9 +113,9 @@ const MOCK_NEWS_BY_DATE = {
         category: 'Україна',
         title: 'Результати жеребкування наступного раунду Кубка України',
         summary: 'Визначилися всі пари 1/4 фіналу.',
-        image: '/foto/novina 1.jpg'
-      }
-    ]
+        image: '/foto/novina 1.jpg',
+      },
+    ],
   },
 
   // 6 Листопада 2026
@@ -124,7 +124,7 @@ const MOCK_NEWS_BY_DATE = {
       date: '6 листопада 2026, 23:00',
       title: 'Підсумки 4-го туру Ліги Європи: перелік команд, які вийшли в плей-оф',
       summary: 'Перші чотири клуби достроково забезпечили собі єврокубкову весну.',
-      image: '/foto/589228.jpg'
+      image: '/foto/589228.jpg',
     },
     items: [
       {
@@ -133,9 +133,9 @@ const MOCK_NEWS_BY_DATE = {
         category: 'Єврокубки',
         title: 'Рома вириває перемогу у напруженому виїзному поєдинку',
         summary: 'Гол на 90+3 хвилині вирішив долю трьох очок.',
-        image: '/foto/novina 2.jpg'
-      }
-    ]
+        image: '/foto/novina 2.jpg',
+      },
+    ],
   },
 
   // 5 Листопада 2026
@@ -144,7 +144,7 @@ const MOCK_NEWS_BY_DATE = {
       date: '5 листопада 2026, 23:55',
       title: 'Ліга чемпіонів: сенсаційна поразка один із фаворитів турніру',
       summary: 'Аутсайдер групи здобув першу перемогу в історії виступів у ЛЧ.',
-      image: '/foto/novina 3.jpg'
+      image: '/foto/novina 3.jpg',
     },
     items: [
       {
@@ -153,9 +153,9 @@ const MOCK_NEWS_BY_DATE = {
         category: 'Ліга чемпіонів',
         title: 'Манчестер Сіті розгромив суперника з рахунком 5:0',
         summary: 'Англійський гранд практично не залишив шансів гостям.',
-        image: '/foto/novina 4.png'
-      }
-    ]
+        image: '/foto/novina 4.png',
+      },
+    ],
   },
 
   // 4 Листопада 2026
@@ -164,7 +164,7 @@ const MOCK_NEWS_BY_DATE = {
       date: '4 листопада 2026, 17:40',
       title: 'Підготовка збірних до міжнародної перерви в самому розпалі',
       summary: 'Тренери оприлюднюють розширені списки викликаних гравців.',
-      image: '/foto/novina 6.jpg'
+      image: '/foto/novina 6.jpg',
     },
     items: [
       {
@@ -173,9 +173,9 @@ const MOCK_NEWS_BY_DATE = {
         category: 'Інше',
         title: 'ФІФА презентувала оновлений рейтинг національних збірних',
         summary: 'Україна піднялася на дві позиції вгору.',
-        image: '/foto/novina 7.jpg'
-      }
-    ]
+        image: '/foto/novina 7.jpg',
+      },
+    ],
   },
 
   // 3 Листопада 2026
@@ -184,7 +184,7 @@ const MOCK_NEWS_BY_DATE = {
       date: '3 листопада 2026, 21:00',
       title: 'Центральний матч туру в чемпіонаті Франції закінчився з рахунком 3:3',
       summary: 'Вдовити лідера вдалося лише завдяки пенальті в компенсований час.',
-      image: '/foto/novina 8.jpg'
+      image: '/foto/novina 8.jpg',
     },
     items: [
       {
@@ -193,9 +193,9 @@ const MOCK_NEWS_BY_DATE = {
         category: 'Франція',
         title: 'ПСЖ втрачає очки через численні травми у складі',
         summary: 'Головний тренер розповів про кадрову кризу в команді.',
-        image: '/foto/novina 9.jpg'
-      }
-    ]
+        image: '/foto/novina 9.jpg',
+      },
+    ],
   },
 
   // 2 Листопада 2026
@@ -204,7 +204,7 @@ const MOCK_NEWS_BY_DATE = {
       date: '2 листопада 2026, 19:15',
       title: 'Визначено найкращого гравця місяця в італійській Серії А',
       summary: 'Нагороду здобув півзахисник за 4 голи та 2 асисти у трьох матчах.',
-      image: '/foto/novina 10.jpg'
+      image: '/foto/novina 10.jpg',
     },
     items: [
       {
@@ -213,9 +213,9 @@ const MOCK_NEWS_BY_DATE = {
         category: 'Італія',
         title: 'Інтер підписує попередній контракт із молодою зіркою',
         summary: 'Трансфер відбудеться під час зимового вікна.',
-        image: '/foto/novina 1.jpg'
-      }
-    ]
+        image: '/foto/novina 1.jpg',
+      },
+    ],
   },
 
   // 1 Листопада 2026
@@ -224,7 +224,7 @@ const MOCK_NEWS_BY_DATE = {
       date: '1 листопада 2026, 20:30',
       title: 'Старт футбольного місяця: анонс головних матчів листопада',
       summary: 'На фанатів чекають вирішальні поєдинки Ліги націй та Ліги чемпіонів.',
-      image: '/foto/589228.jpg'
+      image: '/foto/589228.jpg',
     },
     items: [
       {
@@ -233,10 +233,10 @@ const MOCK_NEWS_BY_DATE = {
         category: 'Україна',
         title: 'Динамо перемагає в дербі та виходить на перше місце в УПЛ',
         summary: 'Кияни набрали важливі 3 очки перед єврокубками.',
-        image: '/foto/novina 4.png'
-      }
-    ]
-  }
+        image: '/foto/novina 4.png',
+      },
+    ],
+  },
 };
 
 export function useMainNews(dateStr) {
@@ -245,7 +245,6 @@ export function useMainNews(dateStr) {
 
   useEffect(() => {
     let isMounted = true;
-    setLoading(true);
 
     const timer = setTimeout(() => {
       if (isMounted) {

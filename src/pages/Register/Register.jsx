@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { updateProfile } from 'firebase/auth';
 import { registerUser } from '../../api';
@@ -57,13 +57,16 @@ export function Register() {
   }, []);
 
   useEffect(() => {
-    generateCaptcha();
+    const id = setTimeout(() => {
+      generateCaptcha();
+    }, 0);
+    return () => clearTimeout(id);
   }, [generateCaptcha]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    let valid = true;
     const newErrors = {};
+    let valid = true;
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       newErrors.email = 'Вкажіть коректний e-mail';

@@ -1,100 +1,105 @@
 import { useState, useEffect } from 'react';
+import { getNews } from '../api';
+
+const NEWS_REFRESH_MS = 25 * 60 * 1000; // Оновлення кожні 25 хвилин
 
 const MOCK_FEED = [
   {
     id: 1,
     time: '18:59',
     hot: 1,
-    title: 'Долю півфіналу Кубка Перської затоки вирішив сліпий жереб: Оман проходить далі, залишивши Ірак за бортом',
-    summary: 'Абсолютна рівність за всіма показниками, включно з жовтими картками, змусила організаторів турніру визначати півфіналіста у кабінетах.'
+    title:
+      'Долю півфіналу Кубка Перської затоки вирішив сліпий жереб: Оман проходить далі, залишивши Ірак за бортом',
+    summary:
+      'Абсолютна рівність за всіма показниками, включно з жовтими картками, змусила організаторів турніру визначати півфіналіста у кабінетах.',
+    url: 'https://www.ua-football.com',
   },
   {
     id: 2,
     time: '19:17',
     hot: 0,
     title: 'Футбольна асоціація звинуватила Арбелоа у неправомірних діях через критику суддів',
-    summary: 'Іспанський фахівець заявив, що арбітри не дозволять Манчестер Юнайтед програти, після того як команда Карріка вирвала нічию на останніх хвилинах матчу.'
+    summary:
+      'Іспанський фахівець заявив, що арбітри не дозволять Манчестер Юнайтед програти, після того як команда Карріка вирвала нічию на останніх хвилинах матчу.',
+    url: 'https://www.ua-football.com',
   },
-  {
-    id: 3,
-    time: '18:28',
-    hot: 1,
-    title: 'Ван Гекке травмувався в матчі за збірну та повертається до Тоттенгема',
-    summary: '52-мільйонний новачок шпор зазнав пошкодження ноги у грі проти Сербії.'
-  },
-  {
-    id: 4,
-    time: '17:59',
-    hot: 0,
-    title: 'Смоллінг близький до підписання контракту з Порту',
-    summary: '36-річний англійський ветеран веде активні переговори з лідером чемпіонату Португалії після того, як влітку залишив Саудівську Аравію.'
-  },
-  {
-    id: 5,
-    time: '17:55',
-    hot: 0,
-    title: 'Президента Ботева Філіпова застрелили після матчу збірної Болгарії',
-    summary: '53-річний бізнесмен загинув уночі у Пловдіві, правоохоронці розглядають усі можливі версії вбивства.'
-  },
-  {
-    id: 6,
-    time: '17:24',
-    hot: 0,
-    title: 'Бордо уникне ліквідації: французький клуб отримав нового власника',
-    summary: 'Англійський інвестиційний фонд Park Bench придбав клуб за символічний 1 євро та погодився на реструктуризацію його боргів.'
-  },
-  {
-    id: 7,
-    time: '17:18',
-    hot: 0,
-    title: 'Хорватія зіграє з Англією за порожніх трибун, але УЄФА зробив виняток для 100 британських фанатів',
-    summary: 'Через санкції проти хорватських уболівальників матч Ліги націй у Рієці пройде без місцевої публіки.'
-  },
-  {
-    id: 8,
-    time: '17:00',
-    hot: 1,
-    title: 'Стало відомо, скільки Довбик заробляє в Болоньї',
-    summary: 'Український форвард увійшов до трійки найбільш високооплачуваних футболістів італійського клубу.'
-  },
-  {
-    id: 9,
-    time: '16:54',
-    hot: 0,
-    title: 'Гвардіола виступив із палкою заявою після визнання Манчестер Сіті винним у фінансових махінаціях',
-    summary: 'Колишній тренер містян висловив беззаперечну підтримку клубу.'
-  },
-  {
-    id: 10,
-    time: '16:45',
-    hot: 0,
-    title: 'Шахтар зіграє з Кривбасом під час міжнародної перерви',
-    summary: 'Команди вирішили розім’ятись перед відновленням УПЛ.'
-  }
 ];
 
-export function useNewsFeed() {
+const formatFeedTime = (timestamp, index) => {
+  if (!timestamp) {
+    const fallbackDate = new Date(Date.now() - index * 14 * 60 * 1000);
+    return fallbackDate.toLocaleTimeString('uk-UA', {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  }
+  return new Date(timestamp).toLocaleTimeString('uk-UA', {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+};
+
+// Визначаємо, чи виділяти час червоним (гаряча новина)
+const isHotNews = (title = '', index = 0) => {
+  if (index === 0) return 1;
+  const hotWords =
+    /(офіційно|терміново|травм|дискваліф|скандал|ліга чемпіонів|збірн|шахтар|динамо)/i;
+  return hotWords.test(title) ? 1 : 0;
+};
+
+export function useNewsFeed(limit = 10) {
   const [feed, setFeed] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     let isMounted = true;
-    setLoading(true);
 
-    // Імітація fetch('/api/news/feed')
-    const timer = setTimeout(() => {
-      if (isMounted) {
-        setFeed(MOCK_FEED);
-        setLoading(false);
+    const loadFeed = async (isBackground = false) => {
+      if (!isBackground && isMounted) {
+        setLoading(true);
+        setError(null);
       }
-    }, 300);
+
+      try {
+        const items = await getNews();
+        if (!isMounted) return;
+
+        if (Array.isArray(items) && items.length > 0) {
+          const mapped = items.slice(0, limit).map((item, index) => ({
+            id: item.id || `feed-${index}`,
+            time: formatFeedTime(item.timestamp, index),
+            hot: isHotNews(item.title, index),
+            title: item.title || 'Без заголовка',
+            summary: item.description || item.text || item.summary || '',
+            url: item.url || item.link || '#',
+          }));
+          setFeed(mapped);
+        } else {
+          setFeed(MOCK_FEED);
+        }
+      } catch (err) {
+        console.error('Помилка завантаження стрічки новин:', err);
+        if (isMounted) {
+          setError('Не вдалося оновити стрічку новин');
+          setFeed((prev) => (prev.length > 0 ? prev : MOCK_FEED));
+        }
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    };
+
+    loadFeed(false);
+
+    const interval = setInterval(() => {
+      loadFeed(true);
+    }, NEWS_REFRESH_MS);
 
     return () => {
       isMounted = false;
-      clearTimeout(timer);
+      clearInterval(interval);
     };
-  }, []);
+  }, [limit]);
 
   return { feed, loading, error };
 }
