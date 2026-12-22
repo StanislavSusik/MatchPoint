@@ -1,5 +1,7 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { updateProfile } from 'firebase/auth';
+import { registerUser } from '../../api';
 import styles from './Register.module.css';
 
 export function Register() {
@@ -16,6 +18,7 @@ export function Register() {
   const [captchaCode, setCaptchaCode] = useState('');
   const [errors, setErrors] = useState({});
   const [isSuccess, setIsSuccess] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const generateCaptcha = useCallback(() => {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
@@ -54,13 +57,16 @@ export function Register() {
   }, []);
 
   useEffect(() => {
-    generateCaptcha();
+    const id = setTimeout(() => {
+      generateCaptcha();
+    }, 0);
+    return () => clearTimeout(id);
   }, [generateCaptcha]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    let valid = true;
     const newErrors = {};
+    let valid = true;
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       newErrors.email = 'Вкажіть коректний e-mail';
@@ -96,11 +102,29 @@ export function Register() {
 
     setErrors(newErrors);
 
-    if (valid) {
+    if (!valid) return;
+
+    setLoading(true);
+    try {
+      const userCredential = await registerUser(email.trim(), password);
+      await updateProfile(userCredential.user, {
+        displayName: login.trim(),
+      });
+
       setIsSuccess(true);
       setTimeout(() => {
-        navigate('/login');
+        navigate('/');
       }, 1500);
+    } catch (err) {
+      if (err.code === 'auth/email-already-in-use') {
+        setErrors({ email: 'Цей e-mail вже зареєстрований' });
+      } else {
+        setErrors({ email: 'Помилка реєстрації: ' + err.message });
+      }
+      generateCaptcha();
+      setCaptchaInput('');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -222,8 +246,8 @@ export function Register() {
             {errors.agree && <small className={styles.error}>{errors.agree}</small>}
           </div>
 
-          <button type="submit" className={styles.btn}>
-            Зареєструватися
+          <button type="submit" className={styles.btn} disabled={loading || isSuccess}>
+            {loading ? 'Реєстрація...' : 'Зареєструватися'}
           </button>
 
           {isSuccess && <p className={styles.success}>Реєстрація пройшла успішно!</p>}
