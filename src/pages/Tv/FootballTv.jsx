@@ -168,56 +168,112 @@ const extractYoutubeId = (link = '', guid = '') => {
   return guidMatch?.[1] || null;
 };
 
-async function fetchMatchHighlights() {
-  const collected = [];
-
-  for (const feed of HIGHLIGHT_FEEDS) {
-    try {
-      const rssUrl = encodeURIComponent(feed.url);
-      const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
-      if (!res.ok) continue;
-
+async function fetchYoutubeFeedEntries(feedUrl) {
+  // 1. Спроба через rss2json
+  try {
+    const rssUrl = encodeURIComponent(feedUrl);
+    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
+    if (res.ok) {
       const data = await res.json();
-      if (data.status === 'ok' && Array.isArray(data.items)) {
-        for (const item of data.items.slice(0, 3)) {
-          const ytId = extractYoutubeId(item.link, item.guid);
-          if (!ytId || collected.some((v) => v.youtubeId === ytId)) continue;
+      if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
+        return data.items.map((item) => ({
+          youtubeId: extractYoutubeId(item.link, item.guid),
+          title: item.title || '',
+          pubDate: item.pubDate || '',
+          description: (item.description || '').replace(/<[^>]*>?/gm, '').trim(),
+        }));
+      }
+    }
+  } catch {
+    // Переходимо до прямого парсингу XML
+  }
 
-          const rawDesc = (item.description || '')
-            .replace(/<[^>]*>?/gm, '')
-            .replace(/\s+/g, ' ')
-            .trim();
+  // Під час прогону Cypress не робимо зайвих запитів до зовнішніх проксі
+  if (typeof window !== 'undefined' && window.Cypress) {
+    return [];
+  }
 
-          const [ukTitle, ukDesc] = await Promise.all([
-            translateToUk(
-              item.title,
-              `Відеоогляд матчу (${feed.league}): голи та найкращі моменти`,
-            ),
-            translateToUk(
-              rawDesc.slice(0, 200),
-              'Огляд зіграного футбольного поєдинку: усі голи, небезпечні моменти та ключові епізоди гри.',
-            ),
-          ]);
+  // 2. Запасний прямий парсинг офіційного XML-фіду YouTube
+  try {
+    const proxyRes = await fetch(
+      `https://api.allorigins.win/get?url=${encodeURIComponent(feedUrl)}`,
+    );
+    if (proxyRes.ok) {
+      const json = await proxyRes.json();
+      if (json?.contents) {
+        const xmlDoc = new DOMParser().parseFromString(json.contents, 'text/xml');
+        const entries = Array.from(xmlDoc.querySelectorAll('entry'));
+        if (entries.length > 0) {
+          return entries.map((entry) => {
+            const videoIdNode =
+              entry.getElementsByTagName('yt:videoId')[0] ||
+              entry.getElementsByTagNameNS('*', 'videoId')[0];
+            const descNode =
+              entry.getElementsByTagName('media:description')[0] ||
+              entry.getElementsByTagNameNS('*', 'description')[0];
 
-          collected.push({
-            id: `hl-${ytId}`,
-            youtubeId: ytId,
-            league: feed.league,
-            date: formatDateUa(item.pubDate),
-            title: ukTitle,
-            description: ukDesc,
+            return {
+              youtubeId: videoIdNode?.textContent?.trim() || null,
+              title: entry.querySelector('title')?.textContent?.trim() || '',
+              pubDate: entry.querySelector('published')?.textContent?.trim() || '',
+              description: descNode?.textContent?.trim() || '',
+            };
           });
-
-          if (collected.length >= 6) break;
         }
       }
-    } catch {
-      // Переходимо до наступної ліги
     }
+  } catch {
+    // Ігноруємо помилку проксі
+  }
+
+  return [];
+}
+
+async function fetchMatchHighlights() {
+  const feedResults = await Promise.allSettled(
+    HIGHLIGHT_FEEDS.map(async (feed) => {
+      const entries = await fetchYoutubeFeedEntries(feed.url);
+      return { league: feed.league, entries };
+    }),
+  );
+
+  const collected = [];
+
+  for (const res of feedResults) {
+    if (res.status !== 'fulfilled') continue;
+    const { league, entries } = res.value;
+
+    for (const item of entries.slice(0, 2)) {
+      if (!item.youtubeId || collected.some((v) => v.youtubeId === item.youtubeId)) continue;
+
+      const cleanDesc = item.description.replace(/\s+/g, ' ').trim();
+
+      const [ukTitle, ukDesc] = await Promise.all([
+        translateToUk(item.title, `Відеоогляд матчу (${league}): голи та найкращі моменти`),
+        translateToUk(
+          cleanDesc.slice(0, 200),
+          'Огляд зіграного футбольного поєдинку: усі голи, небезпечні моменти та ключові епізоди гри.',
+        ),
+      ]);
+
+      collected.push({
+        id: `hl-${item.youtubeId}`,
+        youtubeId: item.youtubeId,
+        league,
+        date: formatDateUa(item.pubDate),
+        title: ukTitle,
+        description: ukDesc,
+      });
+
+      if (collected.length >= 6) break;
+    }
+
     if (collected.length >= 6) break;
   }
 
-  return collected.length > 0 ? collected : FALLBACK_HIGHLIGHTS;
+  return collected.length > 0
+    ? { items: collected, isFallback: false }
+    : { items: FALLBACK_HIGHLIGHTS, isFallback: true };
 }
 
 async function fetchTodayTvSchedule() {
@@ -282,7 +338,7 @@ export function FootballTv() {
     let isMounted = true;
 
     async function loadHighlights() {
-      const cacheRef = doc(db, 'TvCache', 'highlights-uk-v1');
+      const cacheRef = doc(db, 'TvCache', 'highlights-uk-v2');
 
       try {
         const snap = await getDoc(cacheRef);
@@ -308,17 +364,21 @@ export function FootballTv() {
         // Ігноруємо помилку читання кешу
       }
 
-      const fresh = await fetchMatchHighlights();
+      const result = await fetchMatchHighlights();
       if (isMounted) {
-        setHighlights(fresh);
-        setActiveId((prev) => (fresh.some((i) => i.id === prev) ? prev : fresh[0].id));
+        setHighlights(result.items);
+        setActiveId((prev) =>
+          result.items.some((i) => i.id === prev) ? prev : result.items[0].id,
+        );
         setLoadingHighlights(false);
       }
 
-      try {
-        await setDoc(cacheRef, { items: fresh, updatedAt: Date.now() });
-      } catch {
-        // Ігноруємо помилку запису кешу
+      if (!result.isFallback) {
+        try {
+          await setDoc(cacheRef, { items: result.items, updatedAt: Date.now() });
+        } catch {
+          // Ігноруємо помилку запису кешу
+        }
       }
     }
 
@@ -434,7 +494,7 @@ export function FootballTv() {
               <h3 className={styles.tvScheduleTitle}>Сьогодні в телеефірі (автооновлення)</h3>
 
               {loadingSchedule ? (
-                <p className={styles.emptyText}>Оновлення телепрограми...</p>
+                <p className={styles.emptyText}>Оновлення телепередач...</p>
               ) : todayBroadcasts.length === 0 ? (
                 <p className={styles.emptyText}>
                   На найближчі години прямих ефірів топ-ліг не заплановано — оберіть канал вище для
